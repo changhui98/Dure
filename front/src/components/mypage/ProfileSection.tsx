@@ -3,9 +3,9 @@
 import { useRef, useState } from "react";
 import Avatar from "@/components/mypage/Avatar";
 import DashSection from "@/components/mypage/DashSection";
-import FormField from "@/components/auth/FormField";
 import MarketingConsentSection from "@/components/mypage/MarketingConsentSection";
 import SettlementAccountSection from "@/components/mypage/SettlementAccountSection";
+import { CameraIcon } from "@/components/icons/SolarIcons";
 import { useMe } from "@/lib/use-me";
 import {
   NICKNAME_RULES,
@@ -16,12 +16,13 @@ import {
 } from "@/lib/user";
 
 /**
- * 내 정보 본문 — 대시보드와 같은 토스풍 카드형: 그라데이션 프로필 카드(dash-hero + profile-hero) + DashSection 카드.
- * 프로필 카드(아바타·닉네임·아이디·사진 변경/닉네임 변경 필 버튼) 아래에 닉네임 편집 패널(편집 중일 때만),
- * 계정 정보 · 정산 계좌(SettlementAccountSection) · 알림 설정(MarketingConsentSection) 카드를 쌓는다.
+ * 내 정보 본문 — 면 색 없는 프로필 헤더(profile-card) + 토스풍 DashSection 카드.
+ * 프로필 헤더는 아바타(우하단 카메라 뱃지로 사진 변경)·닉네임·아이디만 페이지 배경 위에 보여주고,
+ * 그 아래 계정 정보(닉네임 행에서 인라인 편집 · 이름 · 아이디) · 정산 계좌(SettlementAccountSection) · 알림 설정(MarketingConsentSection) 카드를 쌓는다.
+ * 대시보드의 진한 그라데이션(dash-hero)은 스탯 요약용이라 여기선 쓰지 않는다.
  * 사진·닉네임 변경 성공 시 풀 리로드로 useMe 캐시를 초기화해 상단 바까지 반영한다.
  * 셸(MypageShell)이 이미 세션을 보장하므로 여기서는 me 유무만 가드한다.
- * 스타일: styles/pages/mypage.css (dash-hero · profile-hero · dash-section · dash-card · mypage-rows)
+ * 스타일: styles/pages/mypage.css (profile-card · profile-nick · dash-section · dash-card · mypage-rows)
  */
 export default function ProfileSection() {
   const { me } = useMe();
@@ -67,6 +68,11 @@ export default function ProfileSection() {
     setEditingNickname(true);
   };
 
+  const closeNicknameEdit = () => {
+    if (savingNickname) return;
+    setEditingNickname(false);
+  };
+
   const handleRandomNickname = async () => {
     try {
       setNicknameInput(await fetchRandomNickname());
@@ -107,108 +113,150 @@ export default function ProfileSection() {
 
   return (
     <section aria-label="내 정보" className="mypage-profile">
-      {/* 프로필 카드 — 대외 표시 정보(닉네임·사진). 그라데이션·장식은 dash-hero, 배치는 profile-hero */}
-      <div className="dash-hero profile-hero">
-        <Avatar
-          name={displayName(me)}
-          imageUrl={me.profileImageUrl}
-          size="lg"
-        />
-        <div className="profile-hero__body">
-          <p className="profile-hero__name">{displayName(me)}</p>
-          <p className="profile-hero__id">{me.loginId}</p>
-          {nicknameLocked && nicknameChangeableAt ? (
-            <p className="profile-hero__hint">
-              닉네임은 2일에 한 번 바꿀 수 있어요 ·{" "}
-              {formatChangeableAt(nicknameChangeableAt)}부터 가능
-            </p>
-          ) : null}
-        </div>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          className="sr-only"
-          onChange={(e) => void handleFileChange(e.target.files?.[0])}
-        />
-        <div className="profile-hero__actions">
+      {/* 프로필 헤더 — 대외 표시 정보(사진·닉네임·아이디), 면 색 없음. 사진 변경은 아바타 우하단 카메라 뱃지 */}
+      <div
+        className={`profile-card${uploading ? " profile-card--uploading" : ""}`}
+      >
+        <div className="profile-card__photo">
+          <Avatar
+            name={displayName(me)}
+            imageUrl={me.profileImageUrl}
+            size="lg"
+          />
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="sr-only"
+            onChange={(e) => void handleFileChange(e.target.files?.[0])}
+          />
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="profile-hero__btn"
+            aria-busy={uploading || undefined}
+            aria-label={uploading ? "프로필 사진 업로드 중" : "프로필 사진 변경"}
+            title="사진 변경"
+            className="profile-card__camera"
           >
-            {uploading ? "업로드 중..." : "사진 변경"}
-          </button>
-          <button
-            type="button"
-            onClick={openNicknameEdit}
-            disabled={nicknameLocked || editingNickname}
-            className="profile-hero__btn"
-          >
-            닉네임 변경
+            <CameraIcon size={16} />
           </button>
         </div>
+        <div className="profile-card__body">
+          <p className="profile-card__name">{displayName(me)}</p>
+          <p className="profile-card__id">{me.loginId}</p>
+        </div>
       </div>
-      {/* 업로드 오류 — 그라데이션 위 danger 색은 대비가 나빠 카드 아래에 둔다 */}
       {uploadError ? (
         <p className="mypage-profile__error" role="alert">
           {uploadError}
         </p>
       ) : null}
 
-      {editingNickname ? (
-        <DashSection title="닉네임 변경" variant="panel">
-          <form
-            className="profile-edit"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void handleNicknameSave();
-            }}
-          >
-            <FormField
-              id="nickname"
-              label="닉네임"
-              type="text"
-              autoComplete="nickname"
-              value={nicknameInput}
-              onChange={(value) => {
-                setNicknameInput(value);
-                setNicknameError(null);
-              }}
-              error={nicknameError ?? undefined}
-            />
-            <div className="mypage-profile__edit-actions">
-              <button
-                type="button"
-                onClick={() => void handleRandomNickname()}
-                className="btn btn--outline mypage-profile__edit-btn"
-              >
-                랜덤 다시 뽑기
-              </button>
-              <button
-                type="submit"
-                disabled={savingNickname}
-                className="btn btn--primary mypage-profile__edit-btn"
-              >
-                {savingNickname ? "저장 중..." : "저장"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setEditingNickname(false)}
-                disabled={savingNickname}
-                className="btn btn--outline mypage-profile__edit-btn"
-              >
-                취소
-              </button>
-            </div>
-          </form>
-        </DashSection>
-      ) : null}
-
-      {/* 계정 정보 — 실명은 여기서만 노출(계약·정산 전용) */}
+      {/* 계정 정보 — 닉네임은 이 카드의 첫 행에서 인라인 편집. 실명은 여기서만 노출(계약·정산 전용) */}
       <DashSection title="계정 정보" titleId="account-info-title">
         <dl className="mypage-rows">
+          <div
+            className={`mypage-row${editingNickname ? " mypage-row--editing" : ""}`}
+          >
+            <dt className="mypage-row__label">
+              {editingNickname ? (
+                <label htmlFor="nickname">닉네임</label>
+              ) : (
+                "닉네임"
+              )}
+            </dt>
+            <dd className="mypage-row__value">
+              {editingNickname ? (
+                <form
+                  className="profile-nick"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleNicknameSave();
+                  }}
+                >
+                  <input
+                    id="nickname"
+                    name="nickname"
+                    type="text"
+                    autoComplete="nickname"
+                    autoFocus
+                    maxLength={24}
+                    value={nicknameInput}
+                    onChange={(e) => {
+                      setNicknameInput(e.target.value);
+                      setNicknameError(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") {
+                        e.preventDefault();
+                        closeNicknameEdit();
+                      }
+                    }}
+                    aria-invalid={nicknameError ? true : undefined}
+                    aria-describedby={nicknameError ? "nickname-error" : undefined}
+                    className="profile-nick__input"
+                  />
+                  {nicknameError ? (
+                    <p
+                      id="nickname-error"
+                      className="profile-nick__error"
+                      role="alert"
+                    >
+                      {nicknameError}
+                    </p>
+                  ) : null}
+                  <div className="profile-nick__actions">
+                    <button
+                      type="button"
+                      onClick={() => void handleRandomNickname()}
+                      disabled={savingNickname}
+                      className="btn btn--outline mypage-profile__edit-btn"
+                    >
+                      랜덤 추천
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={savingNickname}
+                      className="btn btn--primary mypage-profile__edit-btn"
+                    >
+                      {savingNickname ? "저장 중..." : "저장"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={closeNicknameEdit}
+                      disabled={savingNickname}
+                      className="btn btn--outline mypage-profile__edit-btn"
+                    >
+                      취소
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <>
+                  {me.nickname}
+                  {nicknameLocked && nicknameChangeableAt ? (
+                    <p className="mypage-row__hint">
+                      {formatChangeableAt(nicknameChangeableAt)}부터 바꿀 수
+                      있어요 · 2일에 한 번
+                    </p>
+                  ) : null}
+                </>
+              )}
+            </dd>
+            {editingNickname ? null : (
+              <div className="mypage-row__action">
+                <button
+                  type="button"
+                  onClick={openNicknameEdit}
+                  disabled={nicknameLocked}
+                  className="btn btn--outline mypage-profile__edit-btn"
+                >
+                  변경
+                </button>
+              </div>
+            )}
+          </div>
           <div className="mypage-row">
             <dt className="mypage-row__label">이름</dt>
             <dd className="mypage-row__value">{me.name}</dd>
