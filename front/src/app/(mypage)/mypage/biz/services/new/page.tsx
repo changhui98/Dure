@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DashSection from "@/components/mypage/DashSection";
 import ProviderServiceForm from "@/components/mypage/ProviderServiceForm";
 
 export const metadata: Metadata = { title: "서비스 등록" };
@@ -15,7 +16,9 @@ export default function BizServiceNewPage() {
       <p className="mypage-page__subtitle">
         제공하는 서비스를 올려두면 해드려요에서 클라이언트가 찾아와요.
       </p>
-      <ProviderServiceForm mode="create" />
+      <DashSection title="서비스 내용" titleId="service-form-title" variant="panel">
+        <ProviderServiceForm mode="create" />
+      </DashSection>
     </div>
   );
 }

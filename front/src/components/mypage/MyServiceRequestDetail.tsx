@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import DashSection from "@/components/mypage/DashSection";
 import ReceivedProposalList from "@/components/mypage/ReceivedProposalList";
 import { API_BASE_URL } from "@/lib/api";
 import { getCategoryByCode } from "@/lib/categories";
@@ -16,7 +17,7 @@ import {
 } from "@/lib/service-requests";
 
 /**
- * 내 요청 상세 — 요청 정보 그룹(mypage-rows) + 참고 사진 그룹 + 받은 제안 그룹. 타인 요청은 서버가 404(R001).
+ * 내 요청 상세 — 요청 정보 카드(mypage-rows) + 참고 사진 카드 + 받은 제안 카드(DashSection). 타인 요청은 서버가 404(R001).
  * 상세 주소는 본인에게만 내려오는 값이라 여기서만 보여준다. 제안 수락·거절 후엔 version을 올려 둘 다 다시 불러온다.
  */
 export default function MyServiceRequestDetail({ id }: { id: number }) {
@@ -45,13 +46,8 @@ export default function MyServiceRequestDetail({ id }: { id: number }) {
   const category = getCategoryByCode(item.category);
 
   return (
-    <div className="mypage-settings">
-      <section className="mypage-group" aria-labelledby="my-request-title">
-        <div className="mypage-group__header">
-          <h2 id="my-request-title" className="mypage-group__title">
-            요청 정보
-          </h2>
-        </div>
+    <div>
+      <DashSection title="요청 정보" titleId="my-request-title">
         <dl className="mypage-rows">
           <div className="mypage-row">
             <dt className="mypage-row__label">상태</dt>
@@ -109,14 +105,9 @@ export default function MyServiceRequestDetail({ id }: { id: number }) {
             <dd className="mypage-row__value">{item.content}</dd>
           </div>
         </dl>
-      </section>
+      </DashSection>
 
-      <section className="mypage-group" aria-labelledby="my-request-attachments-title">
-        <div className="mypage-group__header">
-          <h2 id="my-request-attachments-title" className="mypage-group__title">
-            참고 사진
-          </h2>
-        </div>
+      <DashSection title="참고 사진" titleId="my-request-attachments-title">
         {item.attachments.length > 0 ? (
           <ul className="request-detail__attachments">
             {item.attachments.map((attachment, index) => (
@@ -141,21 +132,23 @@ export default function MyServiceRequestDetail({ id }: { id: number }) {
         ) : (
           <p className="mypage-group__note">첨부한 사진이 없어요.</p>
         )}
-      </section>
+      </DashSection>
 
-      <section className="mypage-group" aria-labelledby="my-request-proposals-title">
-        <div className="mypage-group__header">
-          <h2 id="my-request-proposals-title" className="mypage-group__title">
+      <DashSection
+        title={
+          <>
             받은 제안 <span className="mypage-group__count">{item.proposalCount}</span>
-          </h2>
-        </div>
+          </>
+        }
+        titleId="my-request-proposals-title"
+      >
         <ReceivedProposalList
           requestId={item.id}
           requestOpen={item.status === "OPEN"}
           version={version}
           onChanged={reload}
         />
-      </section>
+      </DashSection>
     </div>
   );
 }

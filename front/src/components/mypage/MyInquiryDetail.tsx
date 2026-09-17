@@ -1,5 +1,6 @@
 "use client";
 
+import DashSection from "@/components/mypage/DashSection";
 import { useEffect, useState } from "react";
 import { formatDateTime } from "@/lib/format";
 import {
@@ -31,13 +32,8 @@ export default function MyInquiryDetail({ id }: { id: number }) {
   if (!inquiry) return <p className="mypage-group__note">불러오는 중…</p>;
 
   return (
-    <div className="mypage-settings">
-      <section className="mypage-group" aria-labelledby="my-inquiry-title">
-        <div className="mypage-group__header">
-          <h2 id="my-inquiry-title" className="mypage-group__title">
-            문의 내용
-          </h2>
-        </div>
+    <div>
+      <DashSection title="문의 내용" titleId="my-inquiry-title">
         <dl className="mypage-rows">
           <div className="mypage-row">
             <dt className="mypage-row__label">상태</dt>
@@ -60,14 +56,9 @@ export default function MyInquiryDetail({ id }: { id: number }) {
             <dd className="mypage-row__value">{inquiry.content}</dd>
           </div>
         </dl>
-      </section>
+      </DashSection>
 
-      <section className="mypage-group" aria-labelledby="my-inquiry-answer-title">
-        <div className="mypage-group__header">
-          <h2 id="my-inquiry-answer-title" className="mypage-group__title">
-            답변
-          </h2>
-        </div>
+      <DashSection title="답변" titleId="my-inquiry-answer-title">
         {inquiry.status === "ANSWERED" && inquiry.answer ? (
           <>
             <dl className="mypage-rows">
@@ -88,7 +79,7 @@ export default function MyInquiryDetail({ id }: { id: number }) {
             아직 답변이 등록되지 않았어요. 담당자가 확인 후 답변드릴게요.
           </p>
         )}
-      </section>
+      </DashSection>
     </div>
   );
 }

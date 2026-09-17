@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { AltArrowRightIcon } from "@/components/icons/SolarIcons";
 
 /**
- * 대시보드·내 정보 공용 섹션 — 제목 헤딩 + 우측 슬롯("전체보기" 링크 또는 임의 액션) + 둥근 카드 셸.
+ * 마이페이지 공용 섹션(대시보드·내 정보·목록·상세·폼) — 제목 헤딩 + 우측 슬롯("전체보기" 링크 또는 임의 액션) + 둥근 카드 셸.
  * variant: list(행 목록 — hairline이 좌우 패딩 안에서 흐름, 기본) / panel(폼·안내문 등 본문 — 사방 패딩).
  * titleId를 주면 aria-labelledby로 제목과 연결한다(없으면 aria-label).
  * 스타일: styles/pages/mypage.css(dash-section·dash-card)
@@ -17,7 +17,7 @@ export default function DashSection({
   variant = "list",
   children,
 }: {
-  title: string;
+  title: ReactNode;
   titleId?: string;
   /** 있으면 헤딩 우측에 "전체보기" 링크 */
   moreHref?: string;
@@ -30,7 +30,7 @@ export default function DashSection({
   return (
     <section
       className="dash-section"
-      aria-label={titleId ? undefined : title}
+      aria-label={titleId || typeof title !== "string" ? undefined : title}
       aria-labelledby={titleId}
     >
       <div className="dash-section__head">

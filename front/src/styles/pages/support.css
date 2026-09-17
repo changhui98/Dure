@@ -551,6 +551,10 @@
   border-bottom: 1px solid var(--border);
 }
 
+.inquiry-list__item:last-child {
+  border-bottom: 0;
+}
+
 .inquiry-list__link {
   display: flex;
   align-items: center;

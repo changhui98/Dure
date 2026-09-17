@@ -1,5 +1,6 @@
 "use client";
 
+import DashSection from "@/components/mypage/DashSection";
 import Link from "next/link";
 import { useState } from "react";
 import FormField from "@/components/auth/FormField";
@@ -63,15 +64,7 @@ export default function WithdrawSection() {
         {displayName(me)}님, 탈퇴하기 전에 아래 내용을 꼭 확인해주세요.
       </p>
 
-      <section
-        aria-labelledby="withdraw-notice-title"
-        className="mypage-group withdraw-page__notice-group"
-      >
-        <div className="mypage-group__header">
-          <h2 id="withdraw-notice-title" className="mypage-group__title">
-            탈퇴하면 이렇게 돼요
-          </h2>
-        </div>
+      <DashSection title="탈퇴하면 이렇게 돼요" titleId="withdraw-notice-title">
         <ul className="withdraw-page__notices">
           <li className="withdraw-page__notice">
             계정 정보(이름·본인인증 정보·휴대폰번호)가 즉시 삭제되며 복구할 수
@@ -87,7 +80,7 @@ export default function WithdrawSection() {
             진행 중인 거래가 있다면 마무리한 뒤에 탈퇴해주세요.
           </li>
         </ul>
-      </section>
+      </DashSection>
 
       <div className="withdraw-consent">
         {CONSENT_ITEMS.map((item) => (

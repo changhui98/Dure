@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DashSection from "@/components/mypage/DashSection";
 import ServiceRequestForm from "@/components/mypage/ServiceRequestForm";
 
 export const metadata: Metadata = { title: "요청 등록" };
@@ -15,7 +16,9 @@ export default function MypageRequestNewPage() {
       <p className="mypage-page__subtitle">
         원하는 작업을 알려주시면 업체들이 제안을 보내드려요.
       </p>
-      <ServiceRequestForm />
+      <DashSection title="요청 내용" titleId="request-form-title" variant="panel">
+        <ServiceRequestForm />
+      </DashSection>
     </div>
   );
 }

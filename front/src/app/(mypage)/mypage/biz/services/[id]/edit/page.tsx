@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DashSection from "@/components/mypage/DashSection";
 import ProviderServiceForm from "@/components/mypage/ProviderServiceForm";
 
 export const metadata: Metadata = { title: "서비스 수정" };
@@ -21,7 +22,9 @@ export default async function BizServiceEditPage({
       <p className="mypage-page__subtitle">
         수정한 내용은 해드려요에 바로 반영돼요.
       </p>
-      <ProviderServiceForm mode="edit" id={Number(id)} />
+      <DashSection title="서비스 내용" titleId="service-form-title" variant="panel">
+        <ProviderServiceForm mode="edit" id={Number(id)} />
+      </DashSection>
     </div>
   );
 }

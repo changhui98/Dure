@@ -10,8 +10,8 @@ export type DashHeroStat = {
 };
 
 /**
- * 대시보드 그라데이션 요약 카드 — 큰 스탯 + hairline 구분선 + 서브 스탯 2열 (개인·업체 공용).
- * 그라데이션·글자색은 악센트 토큰을 따르므로(--primary/--primary-foreground) 테마 전환에 자동 대응한다.
+ * 대시보드 요약 카드 — 큰 스탯 + hairline 구분선 + 서브 스탯 2열 (개인·업체 공용).
+ * dash-card와 같은 테두리 카드(그라데이션 없음)이며 링크 스탯은 hover 시 브랜드 글자색.
  * 스타일: styles/pages/mypage.css(dash-hero)
  */
 export default function DashHero({
