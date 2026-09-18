@@ -25,6 +25,26 @@ export const BOARD_LINKS: NavLink[] = [
   { label: "해주세요", href: "/requests" },
 ];
 
+/** 헤더 주요 메뉴 항목 — activePrefixes가 있으면 href 대신 그 프리픽스들로 활성 판정한다 */
+export type MainNavLink = NavLink & { activePrefixes?: string[] };
+
+/** 고객지원 허브(/support) — 공지사항(/notice)도 고객지원 소속이라 함께 활성 처리 */
+export const SUPPORT_LINK: MainNavLink = {
+  label: "고객지원",
+  href: "/support",
+  activePrefixes: ["/support", "/notice"],
+};
+
+/** 헤더·모바일 네비 주요 메뉴 — 게시판 2개 + 고객지원 */
+export const MAIN_NAV_LINKS: MainNavLink[] = [...BOARD_LINKS, SUPPORT_LINK];
+
+/** 현재 경로가 메뉴 항목 소속인지 — 프리픽스 경계(/support vs /supporters)를 지킨다 */
+export function isNavActive(link: MainNavLink, pathname: string): boolean {
+  return (link.activePrefixes ?? [link.href]).some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
 /** 헤더 우측 인증 관련 링크 */
 export const AUTH_LINKS = {
   login: { label: "로그인", href: "/login" },
@@ -45,6 +65,7 @@ export const FOOTER_GROUPS: FooterLinkGroup[] = [
       { label: "고객센터", href: "/support/contact" },
       { label: "자주 묻는 질문", href: "/support/faq" },
       { label: "1:1 문의", href: "/support/inquiry" },
+      { label: "업체 신청", href: "/support/provider-apply" },
     ],
   },
   {
@@ -55,4 +76,3 @@ export const FOOTER_GROUPS: FooterLinkGroup[] = [
     ],
   },
 ];
-      { label: "업체 신청", href: "/support/provider-apply" },

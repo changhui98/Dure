@@ -66,6 +66,16 @@
   color: #ffffff;
 }
 
+/* 현재 보고 있는 메뉴 — 모바일 네비 활성과 같은 문법(브랜드 텍스트색 + 굵게, 배경 없음) */
+.header__menu-link--active,
+.header__menu-link--active:hover,
+.dark .header__menu-link--active,
+.dark .header__menu-link--active:hover {
+  background-color: transparent;
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
 .header__search {
   margin-left: auto;
   display: none;

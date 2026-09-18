@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { BOARD_LINKS } from "./nav-items";
 import HeaderAuth from "./HeaderAuth";
+import HeaderNav from "./HeaderNav";
 import MobileNav from "./MobileNav";
 import ThemeMenu from "@/components/theme/ThemeMenu";
 
 /**
  * 모든 페이지 공통 헤더 (서버 컴포넌트). 스타일: styles/components/header.css
- * 구성: 로고 / 주요 메뉴(해드려요·해주세요) / 검색 / 인증 영역(HeaderAuth).
+ * 구성: 로고 / 주요 메뉴(해드려요·해주세요·고객지원 — HeaderNav) / 검색 / 인증 영역(HeaderAuth).
  * 인증 영역은 세션 상태에 따라 로그인·회원가입 또는 마이페이지·설정 아이콘.
  * 모바일에서는 네비·검색·로그인을 MobileNav(햄버거)로 접는다.
  */
@@ -20,17 +20,7 @@ export default function Header() {
         </Link>
 
         {/* 주요 메뉴 (데스크탑) */}
-        <nav aria-label="주요 메뉴" className="header__nav">
-          <ul className="header__menu">
-            {BOARD_LINKS.map((c) => (
-              <li key={c.href}>
-                <Link href={c.href} className="header__menu-link">
-                  {c.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <HeaderNav />
 
         {/* 검색 (데스크탑) */}
         <form

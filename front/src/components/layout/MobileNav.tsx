@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { AUTH_LINKS, BOARD_LINKS, MEMBER_LINKS } from "./nav-items";
+import { AUTH_LINKS, MAIN_NAV_LINKS, MEMBER_LINKS, isNavActive } from "./nav-items";
 import Avatar from "@/components/mypage/Avatar";
 import ThemeMenu from "@/components/theme/ThemeMenu";
 import { useMe } from "@/lib/use-me";
@@ -103,11 +103,11 @@ export default function MobileNav() {
             </Link>
           )}
 
-          {/* 주요 메뉴 — 보고 있는 게시판은 활성 표시 */}
+          {/* 주요 메뉴 — 보고 있는 게시판·고객지원은 활성 표시 */}
           <nav aria-label="주요 메뉴" className="mobile-nav__menu">
             <ul className="mobile-nav__list">
-              {BOARD_LINKS.map((c) => {
-                const isActive = pathname.startsWith(c.href);
+              {MAIN_NAV_LINKS.map((c) => {
+                const isActive = isNavActive(c, pathname);
                 return (
                   <li key={c.href}>
                     <Link
