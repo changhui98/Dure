@@ -1,12 +1,8 @@
-/* 전 페이지 공통 푸터 — 링크 그룹 + 사업자 정보 */
+/* 전 페이지 공통 푸터 — 상단 2단(왼쪽 브랜드·사업자 정보 / 오른쪽 링크 그룹 2컬럼) + 하단 hairline·카피라이트.
+   색은 시맨틱 토큰만 써서 다크 모드는 토큰 재정의로 자동 대응한다. */
 .footer {
-  border-top-width: 1px;
-  border-color: var(--stone-200);
+  border-top: 1px solid var(--border);
   background-color: var(--background);
-}
-
-.dark .footer {
-  border-color: var(--stone-800);
 }
 
 .footer__inner {
@@ -15,27 +11,53 @@
   padding: 2.5rem 1rem;
 }
 
+/* 모바일은 브랜드 → 링크 순으로 쌓고, 데스크톱은 좌우 절반씩 */
+.footer__top {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.footer__brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  max-width: 28rem;
+}
+
+.footer__brand {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.footer__tagline {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+
+.footer__info {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.625;
+  color: var(--muted);
+}
+
+/* 링크 그룹 2컬럼 — 그룹이 2개라 모바일·데스크톱 동일 */
 .footer__groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
 }
 
-@media (min-width: 48rem) {
-  .footer__groups {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .footer__group-title {
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 600;
-  color: var(--stone-900);
-}
-
-.dark .footer__group-title {
-  color: var(--stone-100);
+  color: var(--foreground);
 }
 
 .footer__links {
@@ -48,49 +70,35 @@
 .footer__link {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--stone-500);
+  color: var(--muted);
+  transition-property: color;
+  transition-duration: 150ms;
 }
 
 .footer__link:hover {
-  color: var(--stone-900);
-}
-
-.dark .footer__link {
-  color: var(--stone-400);
-}
-
-.dark .footer__link:hover {
-  color: #ffffff;
+  color: var(--foreground);
 }
 
 .footer__bottom {
   margin-top: 2.5rem;
-  border-top-width: 1px;
-  border-color: var(--stone-200);
-  padding-top: 1.5rem;
-}
-
-.dark .footer__bottom {
-  border-color: var(--stone-800);
-}
-
-.footer__brand {
-  font-size: 1.125rem;
-  line-height: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-}
-
-.footer__info {
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-  line-height: 1.625;
-  color: var(--stone-400);
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
 }
 
 .footer__copyright {
-  margin-top: 1rem;
   font-size: 0.75rem;
   line-height: 1rem;
-  color: var(--stone-400);
+  color: var(--muted);
+}
+
+@media (min-width: 48rem) {
+  .footer__inner {
+    padding-block: 3rem;
+  }
+
+  .footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem 3rem;
+  }
 }
