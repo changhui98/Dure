@@ -1,8 +1,9 @@
 /*
- * 고객지원 페이지 블록 — 공지사항(/notice, /notice/[id]) · FAQ(/support/faq) · 1:1 문의(/support/inquiry) ·
- * 마이페이지 내 문의(/mypage/inquiries). 페이지 골격(제목·부제)은 board-page를, 컨테이너는 page-container를 재사용한다.
+ * 고객지원 페이지 블록 — 허브(/support) · 고객센터(/support/contact) · 업체 신청(/support/provider-apply) ·
+ * 공지사항(/notice, /notice/[id]) · FAQ(/support/faq) · 1:1 문의(/support/inquiry) · 마이페이지 내 문의(/mypage/inquiries). 페이지 골격(제목·부제)은 board-page를, 컨테이너는 page-container를 재사용한다.
  * support-page(공통 가운데 헤딩 — SupportPageHead) · notice-toolbar(검색 왼쪽 + 정렬 오른쪽) · notice-search · notice-sort · notice-list · notice-detail · faq · inquiry-form · inquiry-status ·
- * inquiry-list · inquiry-detail · support-back
+ * inquiry-list · inquiry-detail · support-back · support-hub(허브 아이콘 카드 3+2열) · support-preview(허브 하단 최근 공지·FAQ) ·
+ * support-contact(고객센터 연락처 카드) · apply-status(업체 신청 상태 카드)
  * 원칙: hairline(var(--border))·여백·타이포로 구분, 색은 토큰 변수만(다크는 변수 재정의로 자동 대응).
  */
 
@@ -592,4 +593,391 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--muted);
+}
+
+/* ---------- support-hub: 고객지원 허브 아이콘 카드 — 모바일 1열 가로 행, 데스크톱 3+2열 세로 카드 ---------- */
+
+.support-hub__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.support-hub__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 1rem 1.125rem;
+  background-color: var(--background);
+  transition-property: border-color, background-color;
+  transition-duration: 150ms;
+}
+
+.support-hub__card:hover {
+  border-color: var(--primary);
+  background-color: color-mix(in oklab, var(--surface) 60%, var(--background));
+}
+
+/* 틴트 아이콘 타일 — dash-actions__icon과 같은 문법(팔레트 변수만 통과, --foreground 혼합으로 다크 자동 대응) */
+.support-hub__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background-color: color-mix(in oklab, var(--hub-tile-hue) 13%, var(--background));
+  color: color-mix(in oklab, var(--hub-tile-hue) 72%, var(--foreground));
+}
+
+.support-hub__card--sky {
+  --hub-tile-hue: var(--sky-600);
+}
+
+.support-hub__card--emerald {
+  --hub-tile-hue: var(--emerald-600);
+}
+
+.support-hub__card--violet {
+  --hub-tile-hue: var(--violet-600);
+}
+
+.support-hub__card--amber {
+  --hub-tile-hue: var(--amber-500);
+}
+
+.support-hub__card--primary {
+  --hub-tile-hue: var(--primary);
+}
+
+.support-hub__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.support-hub__title {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.support-hub__desc {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+
+.support-hub__arrow {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition-property: color, translate;
+  transition-duration: 150ms;
+}
+
+.support-hub__card:hover .support-hub__arrow {
+  color: var(--primary-text);
+  translate: 0.125rem 0;
+}
+
+/* 데스크톱 — 6분할 그리드에서 윗줄 3장(2칸씩)·아랫줄 2장(3칸씩), 카드는 아이콘 위·글 아래·화살표 우상단 */
+@media (min-width: 40rem) {
+  .support-hub__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .support-hub__cell {
+    grid-column: span 2;
+  }
+
+  .support-hub__cell:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .support-hub__card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.375rem 1.25rem;
+  }
+
+  .support-hub__text {
+    flex: none;
+  }
+
+  .support-hub__arrow {
+    position: absolute;
+    top: 1.375rem;
+    right: 1.125rem;
+  }
+}
+
+/* ---------- support-preview: 허브 하단 미리보기 2컬럼(최근 공지 · 자주 묻는 질문) — 제목은 카드 밖, 목록은 테두리 카드 ---------- */
+
+.support-hub__previews {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 40rem) {
+  .support-hub__previews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.support-preview__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 0.25rem;
+}
+
+.support-preview__title {
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.support-preview__more {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--muted);
+}
+
+.support-preview__more:hover {
+  color: var(--foreground);
+}
+
+.support-preview__card {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 0.25rem 1.125rem;
+  background-color: var(--background);
+}
+
+.support-preview__item + .support-preview__item {
+  border-top: 1px solid var(--border);
+}
+
+.support-preview__link {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 0;
+}
+
+.support-preview__q {
+  flex-shrink: 0;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.support-preview__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.support-preview__link:hover .support-preview__text {
+  color: var(--primary-text);
+}
+
+.support-preview__date {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.support-preview__note {
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+
+/* ---------- support-contact: 고객센터 연락처 카드 (라벨 왼쪽 · 값 오른쪽 행) ---------- */
+
+.support-contact {
+  margin-top: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 0.25rem 1.25rem;
+  background-color: var(--background);
+}
+
+.support-contact__row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.support-contact__row + .support-contact__row {
+  border-top: 1px solid var(--border);
+}
+
+.support-contact__label {
+  flex-shrink: 0;
+  width: 5.5rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  color: var(--muted);
+}
+
+.support-contact__value {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.support-contact__link {
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.support-contact__link:hover {
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.support-contact__sub {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.support-contact__more {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- apply-status: 업체 신청 상태 카드 (심사 중 · 이미 업체 · 반려) ---------- */
+
+.apply-status {
+  margin-top: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 1.5rem 1.25rem;
+  background-color: var(--background);
+}
+
+/* 상태색 도트 + 제목 — inquiry-status 도트 칩과 같은 문법 */
+.apply-status__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.apply-status__title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--apply-status-color, var(--muted));
+}
+
+.apply-status--pending {
+  --apply-status-color: var(--primary);
+}
+
+.apply-status--approved {
+  --apply-status-color: var(--success);
+}
+
+.apply-status--rejected {
+  --apply-status-color: var(--danger);
+}
+
+.apply-status__desc {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--foreground);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.apply-status__hint {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+
+.apply-status__rows {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.apply-status__row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.apply-status__row dt {
+  flex-shrink: 0;
+  width: 7rem;
+  color: var(--muted);
+}
+
+.apply-status__row dd {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.apply-status__actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
