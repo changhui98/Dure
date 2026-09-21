@@ -51,6 +51,17 @@ public class ProviderApplicationRepositoryImpl implements ProviderApplicationRep
     }
 
     @Override
+    public List<ProviderApplication> findOthersByBusinessNumber(
+        String businessRegistrationNumber, Long excludeUserId, Collection<ApplicationStatus> statuses
+    ) {
+        if (statuses.isEmpty()) {
+            return List.of(); // in () 문법 오류 방지
+        }
+        return jpaRepository.findByBusinessRegistrationNumberAndUserIdNotAndStatusIn(
+            businessRegistrationNumber, excludeUserId, statuses);
+    }
+
+    @Override
     public Page<ProviderApplication> findPage(ApplicationStatus statusOrNull, Pageable pageable) {
         return statusOrNull != null
             ? jpaRepository.findByStatus(statusOrNull, pageable)

@@ -81,7 +81,8 @@ public class AdminProviderApplicationController {
             loginIds.get(application.getUserId()),
             application.getProcessedByUserId() != null
                 ? loginIds.get(application.getProcessedByUserId())
-                : null
+                : null,
+            applicationService.attachmentsOf(application.getId())
         );
     }
 

@@ -20,6 +20,7 @@ import com.allme.back.user.domain.entity.User;
 import com.allme.back.user.domain.repository.UserAdminQueryRepository;
 import com.allme.back.user.domain.repository.UserRepository;
 import java.time.Clock;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Collection;
 import java.util.List;
@@ -42,6 +43,9 @@ class ProviderServiceTest {
             @Override public Optional<ProviderApplication> findLatestApprovedByUserId(Long userId) { return Optional.ofNullable(approvedOrNull); }
             @Override public List<ProviderApplication> findApprovedByUserIds(Collection<Long> userIds) { return List.of(); }
             @Override public Page<ProviderApplication> findPage(ApplicationStatus statusOrNull, Pageable pageable) { return Page.empty(); }
+            @Override public List<ProviderApplication> findOthersByBusinessNumber(
+                String businessRegistrationNumber, Long excludeUserId, Collection<ApplicationStatus> statuses
+            ) { return List.of(); }
             @Override public long countByStatus(ApplicationStatus status) { return 0; }
             @Override public long count() { return 0; }
         };
@@ -80,7 +84,9 @@ class ProviderServiceTest {
     @Test
     @DisplayName("공개 프로필은 닉네임과 최신 승인 신청서의 업체명·소개를 담고, 신청서가 없으면 null로 둔다")
     void getPublicProfile() {
-        ProviderApplication approved = ProviderApplication.create(1L, "클린하우스", "1234567890", "소개", "01000000000");
+        ProviderApplication approved = ProviderApplication.create(
+            1L, "클린하우스", "1234567890", "홍길동", LocalDate.of(2020, 1, 1), "소개", "01000000000",
+            null, null, null);
         approved.approve(99L);
 
         ProviderService.PublicProfile profile = serviceWith(providerUser(), Set.of(Role.USER, Role.PROVIDER), approved)

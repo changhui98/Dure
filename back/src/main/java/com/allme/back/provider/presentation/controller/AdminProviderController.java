@@ -3,6 +3,7 @@ package com.allme.back.provider.presentation.controller;
 import com.allme.back.global.auth.RequireRole;
 import com.allme.back.global.auth.SessionUsers;
 import com.allme.back.global.dto.PageResponse;
+import com.allme.back.provider.application.service.ProviderApplicationService;
 import com.allme.back.provider.application.service.ProviderService;
 import com.allme.back.provider.application.service.ProviderService.ActiveProvider;
 import com.allme.back.provider.domain.entity.ProviderApplication;
@@ -37,6 +38,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminProviderController {
 
     private final ProviderService providerService;
+    private final ProviderApplicationService applicationService;
 
     /** 목록 — PROVIDER 보유 회원 최신순. 승인 신청서·승인자 loginId는 배치 조회로 채운다. */
     @GetMapping
@@ -72,7 +74,8 @@ public class AdminProviderController {
             : Map.of();
 
         return ActiveProviderDetailResponse.from(
-            provider.userId(), provider.loginId(), application, approverLoginIdOf(application, approverLoginIds));
+            provider.userId(), provider.loginId(), application, approverLoginIdOf(application, approverLoginIds),
+            application != null ? applicationService.attachmentsOf(application.getId()) : null);
     }
 
     /** 자격 해제 — PROVIDER 역할이 즉시 회수된다(재로그인 불필요). 사유는 이력으로 남는다. */

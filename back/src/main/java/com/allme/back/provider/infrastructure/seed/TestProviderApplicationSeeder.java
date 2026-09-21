@@ -4,6 +4,7 @@ import com.allme.back.provider.domain.entity.ProviderApplication;
 import com.allme.back.provider.domain.repository.ProviderApplicationRepository;
 import com.allme.back.user.domain.entity.User;
 import com.allme.back.user.domain.repository.UserRepository;
+import java.time.LocalDate;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -48,8 +49,9 @@ public class TestProviderApplicationSeeder implements ApplicationRunner {
 
         Long processedBy = userRepository.findByLoginId(ADMIN_LOGIN_ID).map(User::getId).orElse(providerUserId);
         ProviderApplication application = ProviderApplication.create(
-            providerUserId, "테스트 클린하우스", "1234567890",
-            "입주·이사 청소 전문 테스트 업체입니다. 시드 데이터라 실제 업체가 아닙니다.", "01000000000");
+            providerUserId, "테스트 클린하우스", "1234567890", "테스트대표", LocalDate.of(2020, 1, 1),
+            "입주·이사 청소 전문 테스트 업체입니다. 시드 데이터라 실제 업체가 아닙니다.", "01000000000",
+            null, null, null);
         application.approve(processedBy);
         applicationRepository.save(application);
         log.info("테스트 업체 신청서 생성(승인): {} → 테스트 클린하우스", PROVIDER_LOGIN_ID);

@@ -25,6 +25,13 @@ public interface ProviderApplicationRepository {
     /** 여러 회원의 승인 신청서 배치 조회(id desc) — 활동 업체 목록 조립용(행당 쿼리 금지). */
     List<ProviderApplication> findApprovedByUserIds(Collection<Long> userIds);
 
+    /**
+     * 같은 사업자번호로 다른 회원이 낸 신청 — 중복 신청 가드(P011)의 후보 조회.
+     * 차단 여부는 서비스가 후보 회원의 역할까지 보고 판정한다.
+     */
+    List<ProviderApplication> findOthersByBusinessNumber(
+        String businessRegistrationNumber, Long excludeUserId, Collection<ApplicationStatus> statuses);
+
     /** status가 null이면 전체 조회. 정렬은 id desc(신청 최신순) 고정. */
     Page<ProviderApplication> findPage(ApplicationStatus statusOrNull, Pageable pageable);
 

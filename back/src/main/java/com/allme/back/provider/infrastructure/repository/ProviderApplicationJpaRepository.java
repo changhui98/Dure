@@ -20,6 +20,9 @@ public interface ProviderApplicationJpaRepository extends JpaRepository<Provider
     List<ProviderApplication> findByStatusAndUserIdInOrderByIdDesc(
         ApplicationStatus status, Collection<Long> userIds);
 
+    List<ProviderApplication> findByBusinessRegistrationNumberAndUserIdNotAndStatusIn(
+        String businessRegistrationNumber, Long userId, Collection<ApplicationStatus> statuses);
+
     Page<ProviderApplication> findByStatus(ApplicationStatus status, Pageable pageable);
 
     long countByStatus(ApplicationStatus status);
