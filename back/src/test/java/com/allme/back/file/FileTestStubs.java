@@ -108,6 +108,11 @@ public final class FileTestStubs {
         }
 
         @Override
+        public byte[] read(String relativePath) {
+            return files.get(relativePath);
+        }
+
+        @Override
         public void delete(String relativePath) {
             deleted.add(relativePath);
             files.remove(relativePath);

@@ -116,6 +116,27 @@ public class FileService {
     }
 
     /**
+     * 파일 메타와 내용을 함께 읽는다 — 정적 서빙에서 제외된 보호 용도
+     * ({@link FilePurpose#isProtectedAccess()})를 소유 도메인의 인가 엔드포인트가 내려줄 때 쓴다.
+     * 열람 권한 판단은 호출자 몫이다. 레코드나 디스크 파일이 없으면 null.
+     */
+    @Transactional(readOnly = true)
+    public FileContent readContent(Long fileId) {
+        return uploadFileRepository.findById(fileId)
+            .map(file -> {
+                byte[] content = fileStoragePort.read(file.getStoredPath());
+                return content == null
+                    ? null
+                    : new FileContent(content, file.getExtension(), file.getPurpose());
+            })
+            .orElse(null);
+    }
+
+    /** 파일 내용 + 응답 조립에 필요한 메타(확장자 → Content-Type, 용도 → 호출자의 용도 대조) */
+    public record FileContent(byte[] content, String extension, FilePurpose purpose) {
+    }
+
+    /**
      * 파일 레코드를 삭제한다(멱등 — 없는 id면 무시). 디스크 파일은 트랜잭션 커밋 후에 지워
      * 롤백 시 파일이 보존되게 한다. 커밋 후 디스크 삭제 실패는 로그만 남는 고아 파일로,
      * 치명적이지 않다.
