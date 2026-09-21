@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import ApplicationAttachments from "@/components/admin/ApplicationAttachments";
 import Modal from "@/components/common/Modal";
 import {
   APPLICATION_STATUS_LABEL,
@@ -11,6 +12,8 @@ import {
   rejectApplication,
   type ProviderApplicationDetail,
 } from "@/lib/admin";
+import { formatDate } from "@/lib/format";
+import { formatBusinessAddress, formatBusinessNumber } from "@/lib/provider-applications";
 
 /**
  * 업체 신청 상세 — PENDING이면 승인/반려 처리, 처리 완료 건은 결과 표시.
@@ -77,9 +80,12 @@ export default function ApplicationDetail({ id }: { id: number }) {
 
   const applicationRows: Row[] = [
     { term: "업체명", desc: detail.businessName },
-    { term: "사업자등록번호", desc: detail.businessRegistrationNumber },
+    { term: "사업자등록번호", desc: formatBusinessNumber(detail.businessRegistrationNumber) },
+    { term: "대표자명", desc: detail.representativeName },
+    { term: "개업일자", desc: detail.openingDate ? formatDate(detail.openingDate) : null },
     { term: "업체 소개", desc: detail.introduction, multiline: true },
     { term: "연락처", desc: detail.contactPhone },
+    { term: "사업장 주소", desc: formatBusinessAddress(detail) },
   ];
 
   const reviewRows: Row[] = [
@@ -125,6 +131,12 @@ export default function ApplicationDetail({ id }: { id: number }) {
           </div>
           <dl className="mypage-rows">{applicationRows.map(renderRow)}</dl>
         </section>
+
+        <ApplicationAttachments
+          titleId="application-attachments-title"
+          licenseFileId={detail.licenseFileId}
+          photoFileIds={detail.photoFileIds}
+        />
 
         <section className="mypage-group" aria-labelledby="review-info-title">
           <div className="mypage-group__header">

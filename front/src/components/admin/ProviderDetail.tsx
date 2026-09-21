@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import ApplicationAttachments from "@/components/admin/ApplicationAttachments";
 import Modal from "@/components/common/Modal";
 import {
   fetchActiveProvider,
   revokeProvider,
   type ActiveProviderDetail,
 } from "@/lib/admin";
-import { formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime } from "@/lib/format";
+import { formatBusinessAddress, formatBusinessNumber } from "@/lib/provider-applications";
 
 /**
  * 활동 업체 상세 — 최신 승인 신청서의 업체 정보 + 계정 정보, 하단에 자격 해제·목록 버튼.
@@ -64,9 +66,12 @@ export default function ProviderDetail({ userId }: { userId: number }) {
   const businessRows: Row[] = application
     ? [
         { term: "업체명", desc: application.businessName },
-        { term: "사업자등록번호", desc: application.businessRegistrationNumber },
+        { term: "사업자등록번호", desc: formatBusinessNumber(application.businessRegistrationNumber) },
+        { term: "대표자명", desc: application.representativeName },
+        { term: "개업일자", desc: application.openingDate ? formatDate(application.openingDate) : null },
         { term: "업체 소개", desc: application.introduction, multiline: true },
         { term: "연락처", desc: application.contactPhone },
+        { term: "사업장 주소", desc: formatBusinessAddress(application) },
       ]
     : [];
   const accountRows: Row[] = [
@@ -110,6 +115,14 @@ export default function ProviderDetail({ userId }: { userId: number }) {
             </p>
           )}
         </section>
+
+        {application && (
+          <ApplicationAttachments
+            titleId="provider-attachments-title"
+            licenseFileId={application.licenseFileId}
+            photoFileIds={application.photoFileIds}
+          />
+        )}
 
         <section className="mypage-group" aria-labelledby="provider-account-title">
           <div className="mypage-group__header">

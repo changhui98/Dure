@@ -32,8 +32,19 @@ export type ProviderApplicationDetail = {
   id: number;
   businessName: string;
   businessRegistrationNumber: string;
+  /** 진위확인 도입 전 신청서·시드는 null */
+  representativeName: string | null;
+  /** "yyyy-MM-dd" */
+  openingDate: string | null;
   introduction: string;
   contactPhone: string;
+  /** 사업장 주소(선택) — 없으면 세 필드 모두 null */
+  zipCode: string | null;
+  roadAddress: string | null;
+  addressDetail: string | null;
+  /** 첨부는 파일 id만 — 내용은 보호 엔드포인트(lib/provider-applications fetchApplicationAttachmentBlob) */
+  licenseFileId: number | null;
+  photoFileIds: number[];
   applicantLoginId: string;
   status: ApplicationStatus;
   rejectReason: string | null;
@@ -317,8 +328,15 @@ export type ActiveProviderDetail = {
     id: number;
     businessName: string;
     businessRegistrationNumber: string;
+    representativeName: string | null;
+    openingDate: string | null;
     introduction: string;
     contactPhone: string;
+    zipCode: string | null;
+    roadAddress: string | null;
+    addressDetail: string | null;
+    licenseFileId: number | null;
+    photoFileIds: number[];
     createdDate: string;
     approvedDate: string | null;
     approvedByLoginId: string | null;

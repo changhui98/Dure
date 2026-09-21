@@ -5,7 +5,8 @@
  * admin-filter(상태 탭 + 총 건수) · admin-table(데이터 테이블) · admin-status(도트 상태 칩) ·
  * admin-role(역할 칩) · admin-stats(대시보드 hairline 스탯 스트립 — 링크 항목만 admin-stats__action 문구) · admin-mini(대시보드 하위 섹션) ·
  * admin-search · admin-back · admin-row--multiline · admin-actions · admin-form(등록·수정 폼) ·
- * admin-pagination · admin-sidebar(서브메뉴 — 사이드바 자체는 mypage-sidebar).
+ * admin-pagination · admin-sidebar(서브메뉴 — 사이드바 자체는 mypage-sidebar) ·
+ * admin-attachments(업체 신청 첨부 서류 썸네일 — 보호 파일이라 ProtectedImage로 로드).
  * 원칙: 카드/박스 감싸기 금지 — hairline(var(--border))·여백·타이포로만 구분. 색은 토큰 변수만.
  */
 
@@ -740,4 +741,52 @@
   .mypage-shell--rail .admin-sidebar__sublist {
     display: none;
   }
+}
+
+/* ---------- admin-attachments: 업체 신청 첨부 서류 (신청 심사·활동 업체 상세) ---------- */
+
+.admin-attachments {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.admin-attachments__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+/* 썸네일 자리 — 불러오는 중·실패 문구도 같은 틀 안에 놓인다 */
+.admin-attachments__link {
+  display: flex;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background-color: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+a.admin-attachments__link:hover {
+  border-color: var(--primary);
+}
+
+.admin-attachments__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-attachments__label {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--muted);
 }
