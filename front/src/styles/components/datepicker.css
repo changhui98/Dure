@@ -89,6 +89,8 @@
 }
 
 .datepicker__month {
+  flex: 1;
+  text-align: center;
   font-size: 0.9375rem;
   line-height: 1.375rem;
   font-weight: 600;
@@ -106,6 +108,12 @@
   cursor: pointer;
   transition-property: background-color, color;
   transition-duration: 150ms;
+}
+
+/* 연 이동(« ») — max가 있는 과거 날짜 선택에서만 나온다 */
+.datepicker__nav--year {
+  font-size: 1.125rem;
+  line-height: 1;
 }
 
 .datepicker__nav:hover,
