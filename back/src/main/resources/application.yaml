@@ -47,6 +47,11 @@ portone:
   base-url: https://api.portone.io
   api-secret: ${PORTONE_API_SECRET:}
 
+# 국세청 사업자등록정보 진위확인 (공공데이터포털). 미설정 시 업체 신청이 503(P007)으로 막힌다.
+nts:
+  base-url: https://api.odcloud.kr/api/nts-businessman/v1
+  service-key: ${NTS_SERVICE_KEY:}
+
 # 개인정보 필드 암호화 키 (base64 32바이트). 기본값은 개발 전용 —
 # 호스트 bootRun과 도커 back이 같은 dev DB를 공유하므로 .env.dev와 반드시 같은 값을 유지할 것.
 # 운영은 .env.prod에서 별도 키 주입 (openssl rand -base64 32 로 생성).
